@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
-  "versionCode": 15,
-  "releaseNotes": "Release version 1",
+  "versionCode": 18,
+  "releaseNotes": "Release version 2",
   "files": [
     "index.html",
     "style.css",
