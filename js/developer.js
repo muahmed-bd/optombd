@@ -19,16 +19,76 @@
       'Diploma in Electronics Engineering',
       'Diploma in Homoeopathic Medicine & Surgery (3rd Year)'
     ],
+    socialLinks: [
+      {
+        label: 'YouTube Channel',
+        handle: '@mu_ahmed',
+        url: 'https://www.youtube.com/@mu_ahmed',
+        icon: '▶',
+        accent: '#ef4444'
+      },
+      {
+        label: 'Facebook Page',
+        handle: 'facebook.com/muahmedofficial',
+        url: 'https://www.facebook.com/muahmedofficial',
+        icon: 'f',
+        accent: '#3b82f6'
+      }
+    ],
     appDescription:
       'OptomBD is a clinical visual acuity and ocular presentation system designed for eye clinics and vision centers, featuring multi-chart testing, Mirror mode, Duochrome, 100mm screen calibration, and anatomy slides.',
     disclaimer:
       'Verify viewing distance and 100mm screen calibration before clinical assessment.'
   };
 
+  function openExternalUrl(url) {
+    if (!url) return;
+    try {
+      const popup = window.open(url, '_blank', 'noopener,noreferrer');
+      if (popup) {
+        try {
+          popup.focus();
+        } catch (focusErr) {}
+        return;
+      }
+    } catch (e) {}
+
+    window.location.href = url;
+  }
+
   function renderDeveloperPage(container, onBackToMenu) {
     const qualListHTML = DEVELOPER_INFO.qualifications
       .map(function (q) {
         return '<li>' + q + '</li>';
+      })
+      .join('');
+
+    const socialLinksHTML = DEVELOPER_INFO.socialLinks
+      .map(function (item, index) {
+        return (
+          '<button type="button" class="dev-social-btn nav-pill-btn" data-url="' +
+          item.url +
+          '" data-index="' +
+          index +
+          '" style="display:flex; align-items:center; gap:12px; width:100%; justify-content:space-between; padding:12px 16px; border-radius:12px; text-align:left;">' +
+            '<span style="display:flex; align-items:center; gap:12px; min-width:0;">' +
+              '<span style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:' +
+              item.accent +
+              '; color:#ffffff; font-weight:700; font-size:1.05rem; flex-shrink:0;">' +
+              item.icon +
+              '</span>' +
+              '<span style="display:flex; flex-direction:column; min-width:0;">' +
+                '<strong style="font-size:1rem; line-height:1.25;">' +
+                item.label +
+                '</strong>' +
+                '<span style="font-size:0.88rem; opacity:0.82; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' +
+                item.handle +
+                '</span>' +
+              '</span>' +
+            '</span>' +
+            '<span style="font-size:0.95rem; opacity:0.85; flex-shrink:0;">↗</span>' +
+          '</button>'
+        );
       })
       .join('');
 
@@ -42,10 +102,10 @@
           '<button type="button" id="btn-dev-back" class="nav-pill-btn primary dev-back-large">◄ Back to Menu</button>' +
         '</div>' +
 
-        '<div class="dev-profile-grid dev-large-grid">' +
-          '<div class="dev-card primary-card dev-large-card">' +
-            '<div class="dev-photo-frame">' +
-              '<img id="dev-profile-photo" src="' + PHOTO_PATH + '" alt="Mohiuddin Ahmed" class="dev-photo-img" />' +
+        '<div class="dev-profile-grid dev-large-grid" style="align-items:stretch;">' +
+          '<div class="dev-card primary-card dev-large-card" style="display:flex; flex-direction:column;">' +
+            '<div class="dev-photo-frame" style="width:400px; height:400px; margin:0 auto 14px auto; border-radius:20px; overflow:hidden;">' +
+              '<img id="dev-profile-photo" src="' + PHOTO_PATH + '" alt="Mohiuddin Ahmed" class="dev-photo-img" style="width:100%; height:100%; object-fit:cover; display:block;" />' +
               '<div id="dev-photo-fallback" class="dev-photo-fallback hidden">M. U. Ahmed</div>' +
             '</div>' +
             '<h3 class="dev-name-lg">' + DEVELOPER_INFO.developerName + '</h3>' +
@@ -58,11 +118,19 @@
             '</div>' +
           '</div>' +
 
-          '<div class="dev-card dev-large-card dev-about-col">' +
-            '<span class="dev-tag">ABOUT APP</span>' +
-            '<h3 class="dev-about-heading">About OptomBD</h3>' +
-            '<p class="dev-text dev-text-lg">' + DEVELOPER_INFO.appDescription + '</p>' +
-            '<div class="dev-disclaimer dev-disclaimer-lg">' + DEVELOPER_INFO.disclaimer + '</div>' +
+          '<div class="dev-card dev-large-card dev-about-col" style="display:flex; flex-direction:column; justify-content:space-between;">' +
+            '<div>' +
+              '<span class="dev-tag">ABOUT APP</span>' +
+              '<h3 class="dev-about-heading">About OptomBD</h3>' +
+              '<p class="dev-text dev-text-lg">' + DEVELOPER_INFO.appDescription + '</p>' +
+
+              '<div class="dev-social-box" style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">' +
+                '<div class="dev-qual-title dev-qual-title-lg" style="margin-bottom:2px;">Connect & Channels</div>' +
+                socialLinksHTML +
+              '</div>' +
+            '</div>' +
+
+            '<div class="dev-disclaimer dev-disclaimer-lg" style="margin-top:16px;">' + DEVELOPER_INFO.disclaimer + '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -79,6 +147,17 @@
         fallbackEl.classList.add('hidden');
       };
     }
+
+    const socialButtons = Array.from(container.querySelectorAll('.dev-social-btn'));
+    socialButtons.forEach(function (btn) {
+      btn.onclick = function (event) {
+        if (event && typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+        const targetUrl = btn.getAttribute('data-url');
+        openExternalUrl(targetUrl);
+      };
+    });
 
     const backBtn = document.getElementById('btn-dev-back');
     if (backBtn) backBtn.onclick = onBackToMenu;
