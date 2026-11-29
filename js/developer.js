@@ -13,11 +13,11 @@
     version: 'v2.4',
     developerName: 'Mohiuddin Ahmed',
     primaryRole: 'Optometrist & Director, Smart Optics & Eye Care',
-    location: 'Damudya Bazar, Shariatpur, Bangladesh',
+    location: 'Damudya, Shariatpur, Bangladesh',
     qualifications: [
-      'Diploma in Optometry & Low Vision',
-      'Diploma in Electronics Engineering',
-      'Diploma in Homoeopathic Medicine & Surgery (3rd Year)'
+      'Diploma in Optometry & Low Vision (DOLV)',
+      'Diploma in Electronics Engineering (DPI)',
+      'Diploma in Homoeopathic Medicine & Surgery (D.H.M.S.)'
     ],
     socialLinks: [
       {
@@ -104,7 +104,7 @@
 
         '<div class="dev-profile-grid dev-large-grid" style="align-items:stretch;">' +
           '<div class="dev-card primary-card dev-large-card" style="display:flex; flex-direction:column;">' +
-            '<div class="dev-photo-frame" style="width:400px; height:400px; margin:0 auto 14px auto; border-radius:20px; overflow:hidden;">' +
+            '<div class="dev-photo-frame" style="width:300px; height:330px; margin:0 auto 14px auto; border-radius:20px; overflow:hidden;">' +
               '<img id="dev-profile-photo" src="' + PHOTO_PATH + '" alt="Mohiuddin Ahmed" class="dev-photo-img" style="width:100%; height:100%; object-fit:cover; display:block;" />' +
               '<div id="dev-photo-fallback" class="dev-photo-fallback hidden">M. U. Ahmed</div>' +
             '</div>' +
