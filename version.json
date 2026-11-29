@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "versionCode": 25,
+  "version": "2.2.0",
+  "versionCode": 30,
   "releaseNotes": "Release version 2",
   "files": [
     "index.html",
@@ -23,6 +23,9 @@
     "assets/anatomy/lens.png",
     "assets/anatomy/myopia.png",
     "assets/anatomy/retina.png",
+    "assets/anatomy/choroid.png",
+    "assets/anatomy/optic-nerve.png",
+    "assets/anatomy/emmetropia.png",
     "assets/anatomy/vitreous.png",
     "assets/ishihara/plate-01.jpg",
     "assets/ishihara/plate-02.jpg",
@@ -58,6 +61,7 @@
     "assets/diseases/amd/amd-02.jpg",
     "assets/others/optombd_logo.png",
     "assets/others/optombd_banner.png",
-    "assets/others/dr_almujahid.png"
+    "assets/others/dr_almujahid.png",
+    "assets/others/mohiuahmed.png"
   ]
 }
