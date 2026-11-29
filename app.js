@@ -976,4 +976,89 @@
   regenerateLine();
   bindEvents();
   renderAll();
+
+  // =========================================================================
+  // সেকশন: SPLASH SCREEN (Logo, App Name, Tagline, Developer & Init Status)
+  // =========================================================================
+
+  (function initOptomBDSplash() {
+    const SPLASH_ID = 'optombd-splash-screen';
+    const SPLASH_LOGO_SRC = 'assets/others/optombd_logo.png';
+    const SPLASH_DURATION_MS = 1650;
+
+    if (document.getElementById(SPLASH_ID)) return;
+
+    const splashEl = document.createElement('div');
+    splashEl.id = SPLASH_ID;
+    splashEl.setAttribute('role', 'status');
+    splashEl.setAttribute('aria-label', 'OptomBD Splash Screen');
+
+    splashEl.innerHTML =
+      '<div class="optom-splash-card">' +
+        '<div class="optom-splash-logo-box">' +
+          '<img id="optom-splash-logo-img" src="' + SPLASH_LOGO_SRC + '" alt="OptomBD Logo" class="optom-splash-logo-img" />' +
+          '<span id="optom-splash-logo-fallback" class="hidden" style="font-weight:800; color:#0284c7; font-size:1.15rem;">OptomBD</span>' +
+        '</div>' +
+        '<h1 class="optom-splash-title">OptomBD</h1>' +
+        '<p class="optom-splash-tagline">Clear vision begins with accurate clinical precision.</p>' +
+        '<div class="optom-splash-dev-gap">' +
+          '<div class="optom-splash-dev-label">Developed by:</div>' +
+          '<div class="optom-splash-dev-name">Mohiuddin Ahmed</div>' +
+        '</div>' +
+        '<div class="optom-splash-status-wrap">' +
+          '<div class="optom-splash-bar-track"><div class="optom-splash-bar-fill"></div></div>' +
+          '<p id="optom-splash-status-msg" class="optom-splash-status-text">Initializing clinical visual acuity system...</p>' +
+        '</div>' +
+      '</div>';
+
+    function attachSplash() {
+      if (!document.body || document.getElementById(SPLASH_ID)) return;
+      document.body.appendChild(splashEl);
+
+      const logoImg = document.getElementById('optom-splash-logo-img');
+      const logoFallback = document.getElementById('optom-splash-logo-fallback');
+      if (logoImg && logoFallback) {
+        logoImg.onerror = function () {
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
+        };
+      }
+
+      const statusMsg = document.getElementById('optom-splash-status-msg');
+      const statusTimer = setTimeout(function () {
+        if (statusMsg) {
+          statusMsg.textContent = 'Preparing optotypes & calibration modules...';
+        }
+      }, 800);
+
+      let dismissed = false;
+      function dismissSplash() {
+        if (dismissed) return;
+        dismissed = true;
+        clearTimeout(statusTimer);
+        clearTimeout(autoHideTimer);
+        document.removeEventListener('keydown', onAnyInput, true);
+        splashEl.classList.add('splash-hide');
+        setTimeout(function () {
+          if (splashEl && splashEl.parentNode) {
+            splashEl.parentNode.removeChild(splashEl);
+          }
+        }, 360);
+      }
+
+      function onAnyInput() {
+        dismissSplash();
+      }
+
+      const autoHideTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
+      splashEl.addEventListener('click', dismissSplash);
+      document.addEventListener('keydown', onAnyInput, true);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', attachSplash, { once: true });
+    } else {
+      attachSplash();
+    }
+  })();
 })();

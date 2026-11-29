@@ -1317,3 +1317,135 @@ body.duochrome-active #duochrome-bg {
     padding: 14px;
   }
 }
+/* ==========================================================================
+   OptomBD Splash Screen: টিভি উপযোগী ক্লিন ওয়েলকাম ও ইনিশিয়ালাইজেশন ভিউ
+   ========================================================================== */
+#optombd-splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 20% 20%, #ffffff 0%, #e0f2fe 52%, #bae6fd 100%);
+  color: #0f172a;
+  opacity: 1;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+#optombd-splash-screen.splash-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.optom-splash-card {
+  width: min(560px, 92vw);
+  text-align: center;
+  padding: 36px 32px 28px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.optom-splash-logo-box {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.optom-splash-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.optom-splash-title {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.optom-splash-tagline {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.optom-splash-dev-gap {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.optom-splash-dev-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+}
+
+.optom-splash-dev-name {
+  margin-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.optom-splash-status-wrap {
+  margin-top: 22px;
+}
+
+.optom-splash-bar-track {
+  width: 220px;
+  max-width: 75vw;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.15);
+  overflow: hidden;
+}
+
+.optom-splash-bar-fill {
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  animation: optomSplashSlide 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes optomSplashSlide {
+  0% {
+    transform: translateX(-25%);
+    width: 38%;
+  }
+  100% {
+    transform: translateX(135%);
+    width: 55%;
+  }
+}
+
+.optom-splash-status-text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.02em;
+}
