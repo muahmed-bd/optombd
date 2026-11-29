@@ -380,13 +380,13 @@
   // সেকশন: MENU, SETTINGS & EXIT CONFIRM RENDERERS
   // =========================================================================
 
-  function renderCardMenu(container) {
+ function renderCardMenu(container) {
     const cardsHTML = MENU_CARDS_12.map(function (card) {
       const isActiveChart = card.action === 'selectChart' && state.chartType === card.value;
       const cls = 'menu-card nav-card' + (isActiveChart ? ' is-active-chart' : '');
       return (
         '<button type="button" class="' + cls + '" data-action="' + card.action + '" data-value="' + card.value + '">' +
-          '<span class="card-icon">' + card.icon + '</span>' +
+          '<span class="card-icon" style="display:inline-flex; align-items:center; justify-content:center; min-width:56px; height:48px; padding:0 10px; border-radius:14px; background:rgba(255,255,255,0.78); box-shadow:inset 0 0 0 1px rgba(203,213,225,0.75);">' + card.icon + '</span>' +
           '<span class="card-title-bn">' + card.title + '</span>' +
           '<span class="card-sub-en">' + card.sub + '</span>' +
         '</button>'
@@ -519,21 +519,156 @@
     };
   }
 
+  const EXIT_APP_LOGO_SVG =
+    '<svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">' +
+      '<path d="M4 24 C11 12, 37 12, 44 24 C37 36, 11 36, 4 24 Z" fill="none" stroke="#ffffff" stroke-width="3.2"/>' +
+      '<circle cx="24" cy="24" r="7" fill="#ffffff"/>' +
+      '<circle cx="22" cy="22" r="2.2" fill="#0284c7"/>' +
+    '</svg>';
+
+  function exitOptomBDApp() {
+    try {
+      if (window.Android && typeof window.Android.exitApp === 'function') {
+        window.Android.exitApp();
+        return;
+      }
+    } catch (e) {}
+
+    try {
+      if (window.AndroidInterface && typeof window.AndroidInterface.exitApp === 'function') {
+        window.AndroidInterface.exitApp();
+        return;
+      }
+    } catch (e) {}
+
+    try {
+      window.open('', '_self');
+      window.close();
+    } catch (e) {}
+
+    const statusEl = document.getElementById('optom-exit-note');
+    if (statusEl) {
+      statusEl.textContent = 'Please use your device Home/Back button to exit the app window.';
+    }
+  }
+
+  const EXIT_LOGO_PATH = 'assets/others/optombd_logo.png';
+  const EXIT_BANNER_PATH = 'assets/others/optombd_banner.png';
+
+  const EXIT_FALLBACK_LOGO_SVG =
+    '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">' +
+      '<path d="M4 24 C11 12, 37 12, 44 24 C37 36, 11 36, 4 24 Z" fill="none" stroke="#0284c7" stroke-width="3.2"/>' +
+      '<circle cx="24" cy="24" r="7" fill="#0284c7"/>' +
+      '<circle cx="22" cy="22" r="2.2" fill="#ffffff"/>' +
+    '</svg>';
+
+  function exitOptomBDApp() {
+    try {
+      if (window.Android && typeof window.Android.exitApp === 'function') {
+        window.Android.exitApp();
+        return;
+      }
+    } catch (e) {}
+
+    try {
+      if (window.AndroidInterface && typeof window.AndroidInterface.exitApp === 'function') {
+        window.AndroidInterface.exitApp();
+        return;
+      }
+    } catch (e) {}
+
+    try {
+      window.open('', '_self');
+      window.close();
+    } catch (e) {}
+
+    const statusEl = document.getElementById('optom-exit-note');
+    if (statusEl) {
+      statusEl.textContent = 'Please use your device Home/Back button to exit the app window.';
+    }
+  }
+
   function renderExitConfirmPage(container) {
     container.innerHTML =
-      '<div class="exit-modal-card">' +
-        '<h3>Exit OptomBD Chart?</h3>' +
-        '<p>Return to Menu or stay on the current chart?</p>' +
-        '<div class="exit-actions">' +
-          '<button type="button" id="btn-stay-chart" class="exit-stay-btn">Stay in Chart</button>' +
-          '<button type="button" id="btn-confirm-exit" class="exit-confirm-btn">Go to Menu</button>' +
+      '<div class="exit-modal-card" role="dialog" aria-modal="true" aria-labelledby="optom-exit-title">' +
+        '<button type="button" id="btn-exit-top-x" class="optom-exit-close-x" title="Exit App" aria-label="Exit App">✕</button>' +
+        '<div class="optom-exit-split">' +
+          '<div class="optom-exit-left">' +
+            '<div class="optom-exit-logo-wrap">' +
+              '<img id="optom-exit-logo-img" src="' + EXIT_LOGO_PATH + '" alt="OptomBD Logo" class="optom-exit-logo-img" />' +
+              '<div id="optom-exit-logo-fallback" class="hidden">' + EXIT_FALLBACK_LOGO_SVG + '</div>' +
+            '</div>' +
+            '<h3 id="optom-exit-title" style="margin:0 0 6px; font-size:1.35rem; color:#0f172a;">Exit OptomBD?</h3>' +
+            '<p style="margin:0 0 16px; color:#475569; font-size:0.95rem;">Stay on the chart, open Menu, or exit the application.</p>' +
+            '<div class="exit-actions">' +
+              '<button type="button" id="btn-stay-chart" class="exit-stay-btn">Stay in Chart</button>' +
+              '<button type="button" id="btn-confirm-exit" class="exit-confirm-btn">Menu</button>' +
+              '<button type="button" id="btn-exit-app-red" class="optom-exit-red-btn"><span>✕</span><span>Exit App</span></button>' +
+            '</div>' +
+            '<p id="optom-exit-note" style="margin:10px 0 0; font-size:0.84rem; color:#b91c1c; font-weight:600; min-height:1.1em;"></p>' +
+          '</div>' +
+
+          '<div class="optom-exit-banner-box">' +
+            '<img id="optom-exit-banner-img" src="' + EXIT_BANNER_PATH + '" alt="OptomBD Banner" class="optom-exit-banner-img" />' +
+            '<div id="optom-exit-banner-fallback" class="hidden" style="text-align:center; padding:14px; color:#0369a1; font-weight:800;">OptomBD Clinical System</div>' +
+          '</div>' +
         '</div>' +
       '</div>';
 
-    document.getElementById('btn-stay-chart').onclick = function () { setView('chart'); };
-    document.getElementById('btn-confirm-exit').onclick = function () { setView('menu'); };
-  }
+    const logoImg = document.getElementById('optom-exit-logo-img');
+    const logoFallback = document.getElementById('optom-exit-logo-fallback');
+    if (logoImg && logoFallback) {
+      logoImg.onerror = function () {
+        logoImg.classList.add('hidden');
+        logoFallback.classList.remove('hidden');
+      };
+    }
 
+    const bannerImg = document.getElementById('optom-exit-banner-img');
+    const bannerFallback = document.getElementById('optom-exit-banner-fallback');
+    if (bannerImg && bannerFallback) {
+      bannerImg.onerror = function () {
+        bannerImg.classList.add('hidden');
+        bannerFallback.classList.remove('hidden');
+      };
+    }
+
+    const stayBtn = document.getElementById('btn-stay-chart');
+    const menuBtn = document.getElementById('btn-confirm-exit');
+    const redBtn = document.getElementById('btn-exit-app-red');
+    const topXBtn = document.getElementById('btn-exit-top-x');
+
+    if (stayBtn) stayBtn.onclick = function () { setView('chart'); };
+    if (menuBtn) menuBtn.onclick = function () { setView('menu'); };
+    if (redBtn) redBtn.onclick = exitOptomBDApp;
+    if (topXBtn) topXBtn.onclick = exitOptomBDApp;
+
+    const actionButtons = [stayBtn, menuBtn, redBtn].filter(Boolean);
+    if (actionButtons[0]) {
+      setTimeout(function () {
+        try {
+          actionButtons[0].focus();
+        } catch (e) {}
+      }, 0);
+    }
+
+    container.onkeydown = function (event) {
+      if (state.activeView !== 'exitConfirm') return;
+      const key = event.key;
+      const code = event.keyCode;
+      const idx = actionButtons.indexOf(document.activeElement);
+
+      if (key === 'ArrowRight' || code === 39) {
+        event.preventDefault();
+        const next = idx >= 0 ? (idx + 1) % actionButtons.length : 0;
+        actionButtons[next].focus();
+      } else if (key === 'ArrowLeft' || code === 37) {
+        event.preventDefault();
+        const prev = idx >= 0 ? (idx - 1 + actionButtons.length) % actionButtons.length : actionButtons.length - 1;
+        actionButtons[prev].focus();
+      }
+    };
+  }
   // =========================================================================
   // সেকশন: VIEW SWITCHING, STEP BACK & MASTER RENDER
   // =========================================================================

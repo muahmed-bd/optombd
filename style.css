@@ -1,3 +1,7 @@
+/* ==========================================================================
+   OptomBD — Clinical Visual Acuity System Stylesheet
+   ========================================================================== */
+
 :root {
   --bg-standard: #ffffff;
   --fg-standard: #0f172a;
@@ -9,6 +13,7 @@
   --accent: #0284c7;
 }
 
+/* Global Reset: সব এলিমেন্টের ডিফল্ট মার্জিন/প্যাডিং ও টেক্সট সিলেকশন নিয়ন্ত্রণ */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -16,7 +21,8 @@
   user-select: none;
 }
 
-html, body {
+html,
+body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -34,7 +40,9 @@ html, body {
   justify-content: space-between;
 }
 
-/* Top HUD */
+/* ==========================================================================
+   Top HUD: ব্র্যান্ড, মিরর ব্যাজ এবং একুইটি রিডআউট
+   ========================================================================== */
 #hud-top {
   position: relative;
   z-index: 10;
@@ -104,7 +112,9 @@ html, body {
   color: #0f172a;
 }
 
-/* Mirror Wrapper */
+/* ==========================================================================
+   Chart Stage, Mirror Mode & Duochrome
+   ========================================================================== */
 #chart-mirror-wrapper {
   position: relative;
   flex: 1;
@@ -131,8 +141,13 @@ body.duochrome-active #duochrome-bg {
   display: grid;
 }
 
-.duo-red { background-color: var(--duo-red); }
-.duo-green { background-color: var(--duo-green); }
+.duo-red {
+  background-color: var(--duo-red);
+}
+
+.duo-green {
+  background-color: var(--duo-green);
+}
 
 #optotype-stage {
   position: relative;
@@ -163,7 +178,9 @@ body.duochrome-active #duochrome-bg {
   text-align: center;
 }
 
-/* On-Screen Remote Bar */
+/* ==========================================================================
+   On-Screen Remote Bar & Bottom HUD
+   ========================================================================== */
 #onscreen-remote {
   position: relative;
   z-index: 12;
@@ -208,7 +225,6 @@ body.duochrome-active #duochrome-bg {
   background: #0369a1;
 }
 
-/* Bottom HUD */
 #hud-bottom {
   position: relative;
   z-index: 10;
@@ -222,11 +238,25 @@ body.duochrome-active #duochrome-bg {
   font-size: clamp(0.8rem, 1vw, 1.2rem);
 }
 
-.status-group strong { color: #0f172a; }
-.sep { margin: 0 0.7vw; color: #cbd5e1; }
-.remote-hints { display: flex; gap: 1.4vw; font-weight: 600; color: #0284c7; }
+.status-group strong {
+  color: #0f172a;
+}
 
-/* Overlay Shell */
+.sep {
+  margin: 0 0.7vw;
+  color: #cbd5e1;
+}
+
+.remote-hints {
+  display: flex;
+  gap: 1.4vw;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+/* ==========================================================================
+   Menu Overlay & 12-Card Grid
+   ========================================================================== */
 #tv-menu-overlay {
   position: fixed;
   inset: 0;
@@ -289,7 +319,6 @@ body.duochrome-active #duochrome-bg {
   color: #64748b;
 }
 
-/* 12-Card 4x3 Grid */
 .cards-grid-12 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -364,7 +393,49 @@ body.duochrome-active #duochrome-bg {
   background: #0369a1;
 }
 
-/* Pure Full-Screen Black Anatomy Stage */
+/* ==========================================================================
+   OptomBD Menu: Common Diseases-এর মতো সফট স্কাই-ব্লু গ্রেডিয়েন্ট ও শিন কার্ড
+   ========================================================================== */
+#tv-menu-overlay:not(.anatomy-mode) .overlay-shell {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 58%, #bae6fd 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+#tv-menu-overlay:not(.anatomy-mode) .menu-top-bar h2 {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+#tv-menu-overlay:not(.anatomy-mode) .menu-top-bar p {
+  color: #334155;
+}
+
+#tv-menu-overlay:not(.anatomy-mode) .menu-card {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 16%, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.88) 55%, rgba(224, 242, 254, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+#tv-menu-overlay:not(.anatomy-mode) .menu-card:hover,
+#tv-menu-overlay:not(.anatomy-mode) .menu-card.focused {
+  background: radial-gradient(circle at 22% 18%, #ffffff 0%, #f0f9ff 62%, #e0f2fe 100%);
+  border-color: #7dd3fc;
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.16), 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+
+#tv-menu-overlay:not(.anatomy-mode) .menu-card.is-active-chart {
+  background: radial-gradient(circle at 22% 18%, #ffffff 0%, #f0fdf4 65%, #dcfce7 100%);
+  border-color: #86efac;
+}
+
+/* ==========================================================================
+   Full-Screen Stage & Left-Aligned Disease/Anatomy Image
+   ========================================================================== */
 .anatomy-pure-stage {
   position: relative;
   width: 100%;
@@ -393,18 +464,26 @@ body.duochrome-active #duochrome-bg {
   border-color: #38bdf8;
 }
 
+/* ছবি বাম দিকে সারিবদ্ধ রাখার জন্য flex-start ব্যবহার করা হয়েছে */
 .anatomy-image-canvas {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 36px;
   z-index: 2;
 }
 
+/* ছবি বাম দিক থেকে শুরু হয়ে ডান দিকের বর্ণনার জায়গায় না যাওয়ার নিয়ন্ত্রণ */
 .anatomy-full-img {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 360px);
+  max-height: 75vh;
+  margin-left: 0;
+  margin-right: auto;
   object-fit: contain;
   display: block;
 }
@@ -450,7 +529,9 @@ body.duochrome-active #duochrome-bg {
   outline: none;
 }
 
-/* Subpages, Settings & Developer */
+/* ==========================================================================
+   Subpages & Calibration
+   ========================================================================== */
 .subpage-header {
   display: flex;
   justify-content: space-between;
@@ -559,7 +640,9 @@ body.duochrome-active #duochrome-bg {
   font-size: 0.85rem;
 }
 
-/* Common Diseases & Developer */
+/* ==========================================================================
+   Common Diseases: বামে ছবি এবং ডানে বর্ণনা রাখার লেআউট
+   ========================================================================== */
 .disease-layout {
   display: grid;
   grid-template-columns: 0.85fr 1.35fr;
@@ -597,19 +680,42 @@ body.duochrome-active #duochrome-bg {
   padding: 1.8vh 1.6vw;
 }
 
+/* বাম কলামে ছবি ও ডান কলামে বর্ণনা পাশাপাশি রাখার রো */
+.disease-detail-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ছবি বাম দিকে স্থির রাখার ফ্রেম */
 .disease-img-box {
+  flex: 0 0 auto;
   margin-bottom: 1.2vh;
+  margin-left: 0;
+  margin-right: auto;
   background: #f8fafc;
   border: 1px dashed #cbd5e1;
   border-radius: 12px;
   padding: 1.5vh;
-  text-align: center;
+  text-align: left;
 }
 
 .disease-img {
+  display: block;
+  margin-left: 0;
+  margin-right: auto;
   max-height: 200px;
   max-width: 100%;
   object-fit: contain;
+}
+
+/* ডান পাশের বর্ণনা অংশ যেন ছবির ওপর ওভারল্যাপ না করে */
+.disease-desc-box {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
 }
 
 .disease-fallback-box {
@@ -618,6 +724,9 @@ body.duochrome-active #duochrome-bg {
   font-weight: 600;
 }
 
+/* ==========================================================================
+   Developer Profile & TV Layout
+   ========================================================================== */
 .dev-profile-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -702,17 +811,31 @@ body.duochrome-active #duochrome-bg {
   border-radius: 8px;
 }
 
-/* Large TV Developer Showcase */
-.dev-large-header h2 { font-size: clamp(1.6rem, 2.4vw, 2.5rem); }
-.dev-large-grid { grid-template-columns: 1.3fr 0.9fr; gap: 1.6vw; align-items: stretch; }
-.dev-photo-frame { display: flex; justify-content: center; margin-bottom: 1.2vh; }
-.dev-photo-img, .dev-photo-fallback {
+.dev-large-header h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.5rem);
+}
+
+.dev-large-grid {
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 1.6vw;
+  align-items: stretch;
+}
+
+.dev-photo-frame {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.2vh;
+}
+
+.dev-photo-img,
+.dev-photo-fallback {
   width: clamp(140px, 14vw, 195px);
   height: clamp(140px, 14vw, 195px);
   object-fit: cover;
   border-radius: 18px;
   border: 3px solid #0284c7;
 }
+
 .dev-photo-fallback {
   background: #e0f2fe;
   color: #0369a1;
@@ -722,14 +845,38 @@ body.duochrome-active #duochrome-bg {
   align-items: center;
   justify-content: center;
 }
-.dev-name-lg { font-size: clamp(1.5rem, 2.1vw, 2.2rem) !important; }
-.dev-role-lg { font-size: clamp(1.05rem, 1.3vw, 1.35rem) !important; }
-.dev-qual-list-lg { font-size: clamp(1rem, 1.22vw, 1.3rem) !important; line-height: 1.65 !important; }
-.dev-about-col { display: flex; flex-direction: column; justify-content: space-between; }
-.dev-text-lg { font-size: clamp(1.05rem, 1.25vw, 1.35rem) !important; line-height: 1.65 !important; }
-.dev-disclaimer-lg { font-size: clamp(0.95rem, 1.1vw, 1.2rem) !important; }
 
-/* Exit Modal */
+.dev-name-lg {
+  font-size: clamp(1.5rem, 2.1vw, 2.2rem) !important;
+}
+
+.dev-role-lg {
+  font-size: clamp(1.05rem, 1.3vw, 1.35rem) !important;
+}
+
+.dev-qual-list-lg {
+  font-size: clamp(0.95rem, 1.1vw, 1.2rem) !important;
+  line-height: 1.65 !important;
+}
+
+.dev-about-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dev-text-lg {
+  font-size: clamp(0.95rem, 1.1vw, 1.2rem) !important;
+  line-height: 1.65 !important;
+}
+
+.dev-disclaimer-lg {
+  font-size: clamp(0.95rem, 1.1vw, 1.2rem) !important;
+}
+
+/* ==========================================================================
+   Exit Modal & Update Status Cards
+   ========================================================================== */
 .exit-modal-card {
   width: min(460px, 90vw);
   background: #ffffff;
@@ -740,9 +887,23 @@ body.duochrome-active #duochrome-bg {
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
 }
 
-.exit-modal-card h3 { font-size: 1.4rem; color: #0f172a; margin-bottom: 0.6vh; }
-.exit-modal-card p { color: #475569; margin-bottom: 1.8vh; font-size: 0.98rem; }
-.exit-actions { display: flex; justify-content: center; gap: 1vw; }
+.exit-modal-card h3 {
+  font-size: 1.4rem;
+  color: #0f172a;
+  margin-bottom: 0.6vh;
+}
+
+.exit-modal-card p {
+  color: #475569;
+  margin-bottom: 1.8vh;
+  font-size: 0.98rem;
+}
+
+.exit-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+}
 
 .exit-stay-btn {
   background: #0284c7;
@@ -763,6 +924,7 @@ body.duochrome-active #duochrome-bg {
   font-weight: 700;
   cursor: pointer;
 }
+
 .update-card {
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -820,4 +982,338 @@ body.duochrome-active #duochrome-bg {
   color: #334155;
   font-size: 0.98rem;
   font-weight: 600;
+}
+/* ==========================================================================
+   OptomBD Exit Modal: লোগো, লাল ক্রস ও সফট স্কাই-ব্লু প্রফেশনাল কার্ড
+   ========================================================================== */
+.exit-modal-card {
+  position: relative;
+  width: min(470px, 92vw);
+  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  padding: 24px 24px 22px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.optom-exit-logo-wrap {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px rgba(2, 132, 199, 0.25);
+}
+
+.optom-exit-close-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+}
+
+.optom-exit-close-x:hover,
+.optom-exit-close-x:focus {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  outline: none;
+}
+
+.exit-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exit-stay-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exit-stay-btn:hover,
+.exit-stay-btn:focus {
+  background: #f1f5f9;
+  border-color: #0284c7;
+  outline: none;
+}
+
+.exit-confirm-btn {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exit-confirm-btn:hover,
+.exit-confirm-btn:focus {
+  background: #bae6fd;
+  outline: none;
+}
+
+.optom-exit-red-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  border: 1px solid #dc2626;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
+}
+
+.optom-exit-red-btn:hover,
+.optom-exit-red-btn:focus {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  outline: none;
+}
+
+/* ==========================================================================
+   OptomBD Exit Modal: ডান পাশের পুরো অংশ জুড়ে ব্যানার ও একীভূত কার্ড
+   ========================================================================== */
+#tv-menu-overlay .overlay-shell:has(.exit-modal-card) {
+  width: auto;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.exit-modal-card {
+  position: relative;
+  width: min(820px, 94vw);
+  min-height: 290px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+.optom-exit-split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  width: 100%;
+  min-height: 290px;
+  align-items: stretch;
+}
+
+.optom-exit-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 22px;
+  background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.optom-exit-logo-wrap {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
+}
+
+.optom-exit-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.optom-exit-banner-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  overflow: hidden;
+  background: #e0f2fe;
+}
+
+.optom-exit-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.optom-exit-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: rgba(254, 242, 242, 0.95);
+  color: #dc2626;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.optom-exit-close-x:hover,
+.optom-exit-close-x:focus {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  outline: none;
+}
+
+.exit-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exit-stay-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exit-stay-btn:hover,
+.exit-stay-btn:focus {
+  background: #f1f5f9;
+  border-color: #0284c7;
+  outline: none;
+}
+
+.exit-confirm-btn {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exit-confirm-btn:hover,
+.exit-confirm-btn:focus {
+  background: #bae6fd;
+  outline: none;
+}
+
+.optom-exit-red-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  border: 1px solid #dc2626;
+  border-radius: 11px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
+}
+
+@media (max-width: 700px) {
+  .optom-exit-split {
+    grid-template-columns: 1fr;
+  }
+  .optom-exit-banner-box {
+    min-height: 170px;
+  }
+}
+/* Final polish for Exit Modal banner: no clipped text, seamless sky-blue blend */
+.exit-modal-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.optom-exit-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: stretch;
+  width: 100%;
+}
+
+.optom-exit-banner-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 14px 46px 14px 10px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+}
+
+.optom-exit-banner-img {
+  width: 100%;
+  height: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 14px;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .optom-exit-split {
+    grid-template-columns: 1fr;
+  }
+
+  .optom-exit-banner-box {
+    padding: 14px;
+  }
 }
