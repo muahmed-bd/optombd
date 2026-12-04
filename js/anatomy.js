@@ -31,7 +31,9 @@
     { id: 'astigmatism',   label: 'Astigmatism',   file: 'astigmatism.png' },
     { id: 'cataract',      label: 'Cataract',      file: 'cataract.png' },
     { id: 'keratoconus',   label: 'Keratoconus',   file: 'keratoconus.png' },
-    { id: 'glaucoma',      label: 'Glaucoma',      file: 'glaucoma.png' }
+    { id: 'glaucoma',      label: 'Glaucoma',      file: 'glaucoma.png' },
+    { id: 'lacrimalSystem1', label: 'Lacrimal System 1', file: 'lacrimal-system-01.png' },
+    { id: 'lacrimalSystem2', label: 'Lacrimal System 2', file: 'lacrimal-system-02.png' }
   ];
 
   // বর্তমান স্লাইডের ইনডেক্স (০ থেকে শুরু, অর্থাৎ প্রথম স্লাইড Eyeball)

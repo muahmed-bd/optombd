@@ -280,25 +280,23 @@
     }
   }
 
+  // মডিউলে ঢুকলে সবসময় লিস্ট ভিউ থেকেই শুরু হবে (যাতে আগের কোনো রোগে আটকে না থাকে)
   function renderDiseasesPage(container, onBackToMenu) {
     lastContainer = container;
     lastOnBack = onBackToMenu;
-
-    if (mode === 'detail') {
-      renderFullDetailView(container, onBackToMenu);
-    } else {
-      renderCardsGridView(container, onBackToMenu);
-    }
+    mode = 'list';
+    renderCardsGridView(container, onBackToMenu);
   }
 
-  // ১. ৩-কলাম কার্ড ভিউ: বামে Developer, মাঝে ৫x২ স্কয়ার কার্ড, ডানে Clinical Guidance by
+ // ১. রেসপন্সিভ ৩-কলাম / কার্ড ভিউ: কার্ড ছোট-বড় হলে আইকন ও লেখাও মানানসইভাবে সমন্বয় হয়
   function renderCardsGridView(container, onBackToMenu) {
+    mode = 'list';
     let cardsHtml = '';
     for (let i = 0; i < COMMON_DISEASES.length; i++) {
       const item = COMMON_DISEASES[i];
       const isSelected = i === activeIndex;
       const shortBadge = item.shortName
-        ? '<span style="display:block; font-size:0.74rem; font-weight:600; color:#64748b; margin-top:2px;">(' + item.shortName + ')</span>'
+        ? '<span class="disease-card-sub">(' + item.shortName + ')</span>'
         : '';
 
       const softIllusionBg = isSelected
@@ -307,44 +305,68 @@
 
       cardsHtml +=
         '<button type="button" class="disease-select-card" data-disease-index="' + i + '" ' +
-          'style="position:relative; aspect-ratio:1 / 0.96; width:100%; text-align:center; ' +
-          'background:' + softIllusionBg + '; ' +
-          'color:#0f172a; border:1px solid ' + (isSelected ? '#7dd3fc' : 'rgba(255, 255, 255, 0.94)') + '; ' +
-          'border-radius:16px; padding:10px 8px; cursor:pointer; overflow:hidden; ' +
-          'display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; ' +
+          'style="background:' + softIllusionBg + '; ' +
+          'border-color:' + (isSelected ? '#7dd3fc' : 'rgba(255, 255, 255, 0.94)') + '; ' +
           'box-shadow:' + (isSelected
             ? '0 12px 26px rgba(2, 132, 199, 0.16), 0 0 0 2px rgba(56, 189, 248, 0.35)'
             : '0 8px 20px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88)') + '; ' +
-          'transform:' + (isSelected ? 'translateY(-2px)' : 'none') + '; transition:none; outline:none;">' +
-          '<span style="position:relative; z-index:2; display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:13px; background:rgba(255,255,255,0.78); box-shadow:inset 0 0 0 1px rgba(203,213,225,0.75); flex-shrink:0;">' +
+          'transform:' + (isSelected ? 'translateY(-2px)' : 'none') + ';">' +
+          '<span class="disease-card-icon-wrap">' +
             getDiseaseIconSvg(item.id) +
           '</span>' +
-          '<span style="position:relative; z-index:2; display:block; line-height:1.18; max-width:100%;">' +
-            '<strong style="display:block; font-size:0.95rem; font-weight:700; color:#0f172a; word-break:break-word;">' + item.name + '</strong>' +
+          '<span class="disease-card-text-wrap">' +
+            '<strong class="disease-card-title">' + item.name + '</strong>' +
             shortBadge +
           '</span>' +
         '</button>';
     }
 
     container.innerHTML =
-      '<div style="position:relative; width:100%; min-height:100vh; ' +
-        'background:linear-gradient(135deg, #f8fafc 0%, #e0f2fe 58%, #bae6fd 100%); ' +
-        'color:#0f172a; padding:20px 26px; box-sizing:border-box; overflow-x:hidden;">' +
+      '<style>' +
+        '#diseases-page-wrap { position:relative; width:100%; min-height:100vh; background:linear-gradient(135deg, #f8fafc 0%, #e0f2fe 58%, #bae6fd 100%); color:#0f172a; padding:18px 22px; box-sizing:border-box; overflow-x:hidden; }' +
+        '#diseases-main-layout { position:relative; z-index:2; display:grid; grid-template-columns:minmax(150px, 215px) minmax(0, 1fr) minmax(165px, 235px); gap:18px; align-items:stretch; }' +
+        '#diseases-card-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; align-content:center; }' +
+        '.disease-select-card { position:relative; min-height:112px; width:100%; text-align:center; color:#0f172a; border:1px solid rgba(255,255,255,0.94); border-radius:16px; padding:10px 8px; cursor:pointer; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; box-sizing:border-box; transition:none; outline:none; }' +
+        '.disease-card-icon-wrap { position:relative; z-index:2; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,0.82); box-shadow:inset 0 0 0 1px rgba(203,213,225,0.75); flex-shrink:0; }' +
+        '.disease-card-icon-wrap svg { width:72%; height:72%; display:block; }' +
+        '.disease-card-text-wrap { position:relative; z-index:2; display:block; line-height:1.2; width:100%; }' +
+        '.disease-card-title { display:block; font-size:0.92rem; font-weight:700; color:#0f172a; white-space:normal; word-break:normal; overflow-wrap:break-word; }' +
+        '.disease-card-sub { display:block; font-size:0.72rem; font-weight:600; color:#64748b; margin-top:2px; }' +
+
+        '@media (max-width: 1180px) {' +
+          '#diseases-main-layout { grid-template-columns:minmax(135px, 175px) minmax(0, 1fr) minmax(145px, 190px); gap:12px; }' +
+          '#diseases-card-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }' +
+          '.disease-select-card { min-height:102px; padding:8px 6px; gap:6px; }' +
+          '.disease-card-icon-wrap { width:38px; height:38px; border-radius:10px; }' +
+          '.disease-card-title { font-size:0.84rem; }' +
+          '.disease-card-sub { font-size:0.68rem; }' +
+        '}' +
+
+        '@media (max-width: 780px) {' +
+          '#diseases-main-layout { grid-template-columns:1fr; gap:14px; }' +
+          '#diseases-card-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }' +
+          '.disease-select-card { min-height:94px; padding:8px 6px; }' +
+          '.disease-card-icon-wrap { width:34px; height:34px; }' +
+          '.disease-card-title { font-size:0.8rem; }' +
+        '}' +
+      '</style>' +
+
+      '<div id="diseases-page-wrap">' +
 
         // হেডার বার
         '<div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; flex-wrap:wrap;">' +
           '<div>' +
-            '<h2 style="margin:0; font-size:1.85rem; font-weight:800; color:#0f172a;">Common & Important Eye Diseases</h2>' +
-            '<p style="margin:3px 0 0; font-size:0.94rem; color:#334155;">Select a disease to view full description and images</p>' +
+            '<h2 style="margin:0; font-size:clamp(1.3rem, 2vw, 1.8rem); font-weight:800; color:#0f172a;">Common & Important Eye Diseases</h2>' +
+            '<p style="margin:3px 0 0; font-size:0.92rem; color:#334155;">Select a disease to view full description and images</p>' +
           '</div>' +
-          '<button type="button" id="btn-diseases-menu-back" class="nav-pill-btn primary" style="font-size:0.98rem; padding:9px 18px;">◄ Back to Menu</button>' +
+          '<button type="button" id="btn-diseases-menu-back" class="nav-pill-btn primary" style="font-size:0.95rem; padding:9px 16px;">◄ Back to Menu</button>' +
         '</div>' +
 
-        // ৩-কলাম লেআউট: বামে Developer, মাঝে ৫টি করে ২ লাইনের কার্ড গ্রিড, ডানে Clinical Guidance by
-        '<div style="position:relative; z-index:2; display:grid; grid-template-columns:215px minmax(0, 1fr) 235px; gap:18px; align-items:stretch;">' +
+        // রেসপন্সিভ লেআউট
+        '<div id="diseases-main-layout">' +
 
-          // বাম প্যানেল: বর্তমান ছবির গ্রাফিক্স অক্ষত রেখে নিচে Developer:
-          '<div style="position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:100%; min-height:330px; ' +
+          // বাম প্যানেল: Developer
+          '<div style="position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:100%; min-height:280px; ' +
             'border-radius:20px; overflow:hidden; ' +
             'background:linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(240,249,255,0.94) 100%); ' +
             'border:1px solid rgba(255,255,255,0.92); box-shadow:0 10px 26px rgba(15,23,42,0.08);">' +
@@ -361,19 +383,19 @@
             '</div>' +
 
             '<div style="position:relative; z-index:2; text-align:center; padding:4px 10px 12px 10px; background:rgba(248,250,252,0.96);">' +
-              '<div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:#0284c7;">Developed by:</div>' +
-              '<div style="font-weight:800; font-size:0.98rem; color:#0f172a; line-height:1.2; margin-top:2px;">Mohiuddin Ahmed</div>' +
-              '<div style="font-size:0.75rem; color:#475569; font-weight:600; margin-top:3px; line-height:1.25;">' + DOCTOR_SUBTITLE + '</div>' +
+              '<div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:#0284c7;">Developer:</div>' +
+              '<div style="font-weight:800; font-size:0.96rem; color:#0f172a; line-height:1.2; margin-top:2px;">Mohiuddin Ahmed</div>' +
+              '<div style="font-size:0.74rem; color:#475569; font-weight:600; margin-top:3px; line-height:1.25;">' + DOCTOR_SUBTITLE + '</div>' +
             '</div>' +
           '</div>' +
 
-          // মাঝখানের গ্রিড: ৫টি করে ২ লাইনে স্কয়ার কার্ড
-          '<div id="diseases-card-grid" style="display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; align-content:center;">' +
+          // মাঝখানের রেসপন্সিভ কার্ড গ্রিড
+          '<div id="diseases-card-grid">' +
             cardsHtml +
           '</div>' +
 
-          // ডান প্যানেল: ছবি (ফলব্যাকসহ) ও নিচে Clinical Guidance by:
-          '<div style="position:relative; display:flex; flex-direction:column; justify-content:space-between; height:100%; min-height:330px; ' +
+          // ডান প্যানেল: Clinical Guidance by
+          '<div style="position:relative; display:flex; flex-direction:column; justify-content:space-between; height:100%; min-height:280px; ' +
             'border-radius:20px; overflow:hidden; ' +
             'background:linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(240,249,255,0.95) 100%); ' +
             'border:1px solid rgba(255,255,255,0.92); box-shadow:0 10px 26px rgba(15,23,42,0.08);">' +
@@ -395,9 +417,9 @@
 
             '<div style="position:relative; z-index:2; text-align:center; padding:6px 10px 12px 10px; background:rgba(248,250,252,0.96);">' +
               '<div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:#0284c7;">' + GUIDANCE_DOCTOR.label + '</div>' +
-              '<div style="font-weight:800; font-size:0.92rem; color:#0f172a; line-height:1.2; margin-top:2px;">' + GUIDANCE_DOCTOR.name + '</div>' +
-              '<div style="font-size:0.72rem; color:#334155; font-weight:600; margin-top:3px; line-height:1.25;">' + GUIDANCE_DOCTOR.degrees + '</div>' +
-              '<div style="font-size:0.7rem; color:#475569; font-weight:600; margin-top:2px; line-height:1.2;">' + GUIDANCE_DOCTOR.bmdc + '</div>' +
+              '<div style="font-weight:800; font-size:0.9rem; color:#0f172a; line-height:1.2; margin-top:2px;">' + GUIDANCE_DOCTOR.name + '</div>' +
+              '<div style="font-size:0.7rem; color:#334155; font-weight:600; margin-top:3px; line-height:1.25;">' + GUIDANCE_DOCTOR.degrees + '</div>' +
+              '<div style="font-size:0.68rem; color:#475569; font-weight:600; margin-top:2px; line-height:1.2;">' + GUIDANCE_DOCTOR.bmdc + '</div>' +
             '</div>' +
           '</div>' +
 
@@ -463,16 +485,16 @@
       }, 0);
     }
   }
-
   // ২. অ্যানাটমির মতো ফুল-স্ক্রিন ভিউ (বামে ছবি, ডানে স্থির নাম ও এক বাক্যের বর্ণনা)
   function renderFullDetailView(container, onBackToMenu) {
+    mode = 'detail';
     const disease = COMMON_DISEASES[activeIndex];
     const safeImgIdx = imageIndex % disease.images.length;
     const imgSrc = disease.images[safeImgIdx];
 
     container.innerHTML =
       '<div class="anatomy-pure-stage" style="position:relative; width:100vw; height:100vh; background:#000000; display:flex; align-items:center; justify-content:flex-start; padding:28px 360px 84px 36px; box-sizing:border-box; overflow:hidden;">' +
-        '<button type="button" id="btn-disease-back-list" class="anatomy-floating-close" style="z-index:25;">◄ Diseases</button>' +
+        '<button type="button" id="btn-disease-back-list" class="anatomy-floating-close" tabindex="0" style="z-index:25; cursor:pointer; outline:none;">◄ Diseases</button>' +
 
         '<div class="anatomy-image-canvas" style="width:100%; height:100%; display:flex; align-items:center; justify-content:flex-start; padding-left:12px; box-sizing:border-box; z-index:5;">' +
           '<img id="disease-detail-img" src="' + imgSrc + '" alt="' + disease.name + '" class="anatomy-full-img" style="max-height:66vh; max-width:100%; margin:0; object-fit:contain; border-radius:12px; transition:none;" />' +
@@ -494,8 +516,8 @@
         '</aside>' +
 
         '<div class="anatomy-bottom-left-arrows" style="z-index:25;">' +
-          '<button type="button" id="btn-disease-img-prev" class="anat-arrow-btn" title="Previous Image">◄</button>' +
-          '<button type="button" id="btn-disease-img-next" class="anat-arrow-btn" title="Next Image">►</button>' +
+          '<button type="button" id="btn-disease-img-prev" class="anat-arrow-btn" tabindex="0" title="Previous Image" style="cursor:pointer; outline:none;">◄</button>' +
+          '<button type="button" id="btn-disease-img-next" class="anat-arrow-btn" tabindex="0" title="Next Image" style="cursor:pointer; outline:none;">►</button>' +
         '</div>' +
       '</div>';
 
@@ -516,20 +538,42 @@
     const prevImgBtn = document.getElementById('btn-disease-img-prev');
     const nextImgBtn = document.getElementById('btn-disease-img-next');
 
+    function goBackToDiseaseList() {
+      backToList(container, onBackToMenu);
+    }
+
     if (backListBtn) {
-      backListBtn.onclick = function () {
-        mode = 'list';
-        renderCardsGridView(container, onBackToMenu);
+      backListBtn.onclick = goBackToDiseaseList;
+      backListBtn.onkeydown = function (e) {
+        if (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66) {
+          e.preventDefault();
+          e.stopPropagation();
+          goBackToDiseaseList();
+        }
       };
     }
     if (prevImgBtn) {
       prevImgBtn.onclick = function () {
         stepImage(-1, container, onBackToMenu);
       };
+      prevImgBtn.onkeydown = function (e) {
+        if (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66) {
+          e.preventDefault();
+          e.stopPropagation();
+          stepImage(-1, container, onBackToMenu);
+        }
+      };
     }
     if (nextImgBtn) {
       nextImgBtn.onclick = function () {
         stepImage(1, container, onBackToMenu);
+      };
+      nextImgBtn.onkeydown = function (e) {
+        if (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66) {
+          e.preventDefault();
+          e.stopPropagation();
+          stepImage(1, container, onBackToMenu);
+        }
       };
     }
   }
@@ -560,6 +604,11 @@
     renderCardsGridView(container || lastContainer, onBackToMenu || lastOnBack);
   }
 
+  function resetToList() {
+    mode = 'list';
+    imageIndex = 0;
+  }
+
   function handleKey(event, container, onBackToMenu) {
     const targetContainer = container || lastContainer;
     const targetBack = onBackToMenu || lastOnBack;
@@ -569,18 +618,51 @@
     if (mode === 'detail') {
       if (key === 'ArrowRight' || code === 39) {
         event.preventDefault();
+        if (typeof event.stopPropagation === 'function') event.stopPropagation();
         stepImage(1, targetContainer, targetBack);
         return true;
       }
       if (key === 'ArrowLeft' || code === 37) {
         event.preventDefault();
+        if (typeof event.stopPropagation === 'function') event.stopPropagation();
         stepImage(-1, targetContainer, targetBack);
         return true;
       }
-      if (key === 'Escape' || key === 'Backspace' || code === 4 || code === 27) {
+      if (
+        key === 'Escape' ||
+        key === 'Backspace' ||
+        key === 'BrowserBack' ||
+        key === 'GoBack' ||
+        code === 4 ||
+        code === 27 ||
+        code === 8
+      ) {
         event.preventDefault();
+        if (typeof event.stopPropagation === 'function') event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
         backToList(targetContainer, targetBack);
         return true;
+      }
+      if (key === 'Enter' || code === 13 || code === 23 || code === 66) {
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.id === 'btn-disease-back-list') {
+          event.preventDefault();
+          if (typeof event.stopPropagation === 'function') event.stopPropagation();
+          backToList(targetContainer, targetBack);
+          return true;
+        }
+        if (activeEl && activeEl.id === 'btn-disease-img-prev') {
+          event.preventDefault();
+          if (typeof event.stopPropagation === 'function') event.stopPropagation();
+          stepImage(-1, targetContainer, targetBack);
+          return true;
+        }
+        if (activeEl && activeEl.id === 'btn-disease-img-next') {
+          event.preventDefault();
+          if (typeof event.stopPropagation === 'function') event.stopPropagation();
+          stepImage(1, targetContainer, targetBack);
+          return true;
+        }
       }
     } else if (mode === 'list') {
       const cols = getGridColumns(targetContainer);
@@ -622,6 +704,7 @@
     stepImage: stepImage,
     stepDisease: stepDisease,
     backToList: backToList,
+    resetToList: resetToList,
     handleKey: handleKey
   };
 })(window);

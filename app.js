@@ -686,9 +686,10 @@
       setView('anatomy');
     } else if (action === 'openDiseases') {
       const diseasesMod = getDiseasesModule();
-      if (diseasesMod && typeof diseasesMod.reset === 'function') {
-        diseasesMod.reset();
+      if (diseasesMod && typeof diseasesMod.resetToList === 'function') {
+        diseasesMod.resetToList();
       }
+      setView('diseases');
       setView('diseases');
     } else if (action === 'openSettings') {
       setView('settings');
@@ -824,31 +825,49 @@
     } catch (e) {}
 
     document.addEventListener('keydown', function (e) {
-      const key = e.key;
-      const code = e.keyCode || e.which;
+  const key = e.key;
+  const code = e.keyCode || e.which;
 
-      const isUp = key === 'ArrowUp' || key === 'Up' || code === 19 || code === 38;
+  const isUp = key === 'ArrowUp' || key === 'Up' || code === 19 || code === 38;
       const isDown = key === 'ArrowDown' || key === 'Down' || code === 20 || code === 40;
       const isLeft = key === 'ArrowLeft' || key === 'Left' || code === 21 || code === 37;
       const isRight = key === 'ArrowRight' || key === 'Right' || code === 22 || code === 39;
       const isEnter = key === 'Enter' || code === 23 || code === 66 || code === 13;
       const isBack = key === 'Escape' || key === 'Backspace' || code === 4;
 
-      if (isBack) {
-        if (state.activeView === 'diseases') {
-          const diseasesMod = getDiseasesModule();
-          if (diseasesMod && typeof diseasesMod.getMode === 'function' && diseasesMod.getMode() === 'detail') {
-            e.preventDefault();
-            diseasesMod.backToList(document.getElementById('overlay-container'), function () { setView('menu'); });
-            return;
-          }
-        }
-        handleStepBack(e);
-        return;
-      }
+      const overlayContainer = document.getElementById('overlay-container');
+      const backToMenu = function () { setView('menu'); };
+
+          if (isBack) {
+              if (state.activeView === 'diseases') {
+                const diseasesMod = getDiseasesModule();
+                const handled = diseasesMod && typeof diseasesMod.handleKey === 'function'
+                  ? diseasesMod.handleKey(e, overlayContainer, backToMenu)
+                  : false;
+                console.log('DEBUG ESC in diseases:', { handled: handled, diseasesMod: !!diseasesMod });
+                if (handled) {
+                  e.preventDefault();
+                  if (typeof e.stopPropagation === 'function') e.stopPropagation();
+                  if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+                  return;
+                }
+              }
+              handleStepBack(e);
+              return;
+            }
+        
 
       if (isUp || isDown || isLeft || isRight || isEnter) {
         e.preventDefault();
+      }
+
+      if (state.activeView === 'diseases' && (isUp || isDown || isLeft || isRight || isEnter)) {
+        const diseasesMod = getDiseasesModule();
+        if (diseasesMod && typeof diseasesMod.handleKey === 'function') {
+          if (diseasesMod.handleKey(e, overlayContainer, backToMenu)) {
+            return;
+          }
+        }
       }
 
       if (state.activeView === 'exitConfirm') {
@@ -857,7 +876,6 @@
         }
         return;
       }
-
       if (state.activeView === 'chart') {
         if (isDown) goSmaller();
         else if (isUp) goBigger();
