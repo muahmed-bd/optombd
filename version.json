@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "versionCode": 20,
+  "version": "2.1.1",
+  "versionCode": 35,
   "releaseNotes": "Release version 2",
   "files": [
     "index.html",
